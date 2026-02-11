@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Survival Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; }
+        #game { width: 500px; height: 500px; border: 1px solid #333; margin: 20px auto; position: relative; background-color: #fff; }
+        .block { width: 50px; height: 50px; position: absolute; }
+        .player { background-color: blue; }
+        .enemy { background-color: red; }
+        .item { background-color: green; }
+    </style>
+</head>
+<body>
+    <h1>Block Survival Game</h1>
+    <div id="game"></div>
+    <script>
+        const gameArea = document.getElementById('game');
+        let player = { x: 0, y: 0 };
+
+        function createBlock(className, x, y) {
+            const block = document.createElement('div');
+            block.className = className;
+            block.style.left = x + 'px';
+            block.style.top = y + 'px';
+            gameArea.appendChild(block);
+        }
+
+        function initGame() {
+            createBlock('block player', player.x, player.y);
+            // Example of enemy and items
+            createBlock('block enemy', 100, 100);
+            createBlock('block item', 200, 200);
+        }
+
+        initGame();
+    </script>
+</body>
+</html>
